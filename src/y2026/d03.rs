@@ -41,7 +41,11 @@ pub fn part1(input: &Grid<Cell>) -> usize {
 
 			let bottom_left = Point(top_left.0, top_left.1 + diff_x);
 			let bottom_right = Point(top_left.0 + diff_x, top_left.1 + diff_x);
-			if trees.iter().filter(|&&p| p == bottom_left || p == bottom_right).count() == 2 {
+			if input.in_bounds(bottom_left)
+				&& input.in_bounds(bottom_right)
+				&& *input.get(bottom_left) == Cell::Tree
+				&& *input.get(bottom_right) == Cell::Tree
+			{
 				res += 1;
 			}
 		}
@@ -62,7 +66,11 @@ pub fn part2(input: &Grid<Cell>) -> usize {
 
 			let bottom_left = Point(top_left.0 - diff_y, top_left.1 + diff_x);
 			let bottom_right = Point(bottom_left.0 + diff_x, bottom_left.1 + diff_y);
-			if trees.iter().filter(|&&p| p == bottom_left || p == bottom_right).count() == 2 {
+			if input.in_bounds(bottom_left)
+				&& input.in_bounds(bottom_right)
+				&& *input.get(bottom_left) == Cell::Tree
+				&& *input.get(bottom_right) == Cell::Tree
+			{
 				res += 1;
 			}
 		}
